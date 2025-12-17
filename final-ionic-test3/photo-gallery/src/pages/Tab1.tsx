@@ -35,7 +35,7 @@ const Tab1: React.FC = () => {
           {dataset.map((item, index) => (
             <IonItem lines="inset" key={index}>
               <IonLabel>
-                <h4>{item.acf.meal_name}</h4>
+                <h4 className='mealName'>{item.acf.meal_name}</h4>
 
                 {item.acf.image && (
                   <IonImg
@@ -46,7 +46,10 @@ const Tab1: React.FC = () => {
                 )}
 
                 <p>{item.acf.description}</p>
-                <address>{item.acf.restaurant}</address>
+                <address className="restaurant">
+                  <span className="label">Restaurant:</span>
+                  <span>{item.acf.restaurant}</span>
+                </address>
               </IonLabel>
             </IonItem>
           ))}
